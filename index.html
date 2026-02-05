@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiLearn Pro | AI Vocabulary Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="plexus-canvas"></canvas>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Loganathan AI Logo">
+                <div class="logo-text-wrapper">
+                    <span class="main-name">Loganathan <span style="font-weight: 300;">AI</span></span>
+                    <span class="tagline">Learning Platform</span>
+                </div>
+            </div>
+
+            <nav class="top-nav">
+                <a href="#" data-cat="General" class="active" onclick="loadCategory('General', event)">Dashboard</a>
+                <a href="#" data-cat="Grammar" onclick="loadCategory('Grammar', event)">Grammar</a>
+                <a href="#" onclick="showLibrary(event)">Library</a>
+                <a href="#" onclick="showRules(event)">Rules</a>
+                <a href="#" onclick="scrollToDeveloper(event)">About</a>
+                <div class="nav-stats">
+                    <div class="stat-chip"><i class="fas fa-fire"></i> <span id="streak-val">3</span></div>
+                    <div class="stat-chip xp"><i class="fas fa-bolt"></i> <span id="xp-val">420</span></div>
+                </div>
+                <button class="btn-learn" onclick="toggleJoinModal(true)">Join Pro</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container layout-grid">
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3>Learning Tracks</h3>
+                <div class="cat-list">
+                    <a href="#" data-cat="General" class="cat-item active" onclick="loadCategory('General', event)">
+                        <i class="fas fa-star"></i> Essentials
+                    </a>
+                    <a href="#" data-cat="Grammar" class="cat-item" onclick="loadCategory('Grammar', event)">
+                        <i class="fas fa-book-open"></i> Grammar Hub
+                    </a>
+                    <a href="#" data-cat="Business" class="cat-item" onclick="loadCategory('Business', event)">
+                        <i class="fas fa-briefcase"></i> Business Pro
+                    </a>
+                    <a href="#" data-cat="Tech" class="cat-item" onclick="loadCategory('Tech', event)">
+                        <i class="fas fa-microchip"></i> Tech Expert
+                    </a>
+                    <a href="#" class="cat-item" onclick="showLibrary(event)">
+                        <i class="fas fa-book"></i> Resource Library
+                    </a>
+                    <a href="#" class="cat-item" onclick="showRules(event)">
+                        <i class="fas fa-gavel"></i> Grammar Rules
+                    </a>
+                    <a href="#" data-cat="Idioms" class="cat-item" onclick="loadCategory('Idioms', event)">
+                        <i class="fas fa-masks-theater"></i> Idioms
+                    </a>
+                    <a href="#" data-cat="Slang" class="cat-item" onclick="loadCategory('Slang', event)">
+                        <i class="fas fa-message"></i> Street Slang
+                    </a>
+                    <a href="#" class="cat-item" onclick="scrollToDeveloper()">
+                        <i class="fas fa-user-tie"></i> About Developer
+                    </a>
+                </div>
+            </div>
+            <div class="sidebar-card">
+                <h3>Your Progress</h3>
+                <div style="font-size: 0.9rem; color: var(--text-dim);">
+                    <p>Level 8: Master</p>
+                    <div class="quiz-progress" style="margin: 10px 0;">
+                        <div class="fill" style="width: 75%"></div>
+                    </div>
+                    <p>Next: Elite Guru</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <div id="main-study-panel">
+                <div class="ai-assistant">
+                    <div class="ai-avatar"><img src="ai-avatar.png" alt="AI Assistant"></div>
+                    <div class="ai-content">
+                        <h2 id="ai-greeting">Hello, LOGANATHAN!</h2>
+                        <p id="ai-msg">Level up your vocabulary with our dual-mode testing system.</p>
+                    </div>
+                    <div style="margin-left: auto; display: flex; gap: 1rem;">
+                        <button class="btn-learn" onclick="startCategoryQuiz(1)">1 Mark Quiz</button>
+                        <button class="btn-learn" style="background: var(--secondary);" onclick="startCategoryQuiz(2)">2
+                            Mark Challenge</button>
+                    </div>
+                </div>
+
+                <div class="word-grid" id="word-list">
+                    <!-- Word Cards Dynamically Loaded Here -->
+                </div>
+
+                <!-- Developer Profile Section -->
+                <div id="developer-section" class="profile-section-premium">
+                    <div class="profile-header-aura">
+                        <div class="profile-image-container">
+                            <img src="author.jpeg" alt="Loganathan">
+                            <div class="status-badge">Available for Projects</div>
+                        </div>
+                        <div class="profile-info-content">
+                            <div class="name-badge">System Architect</div>
+                            <h2>Loganathan</h2>
+                            <p class="role-text">Web & Mobile Developer | Creative Content Creator</p>
+                            <div class="location-chip"><i class="fas fa-map-marker-alt"></i> Vellore | Bangalore</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-details-grid">
+                        <div class="profile-bio-card">
+                            <h3><i class="fas fa-id-card"></i> About Me</h3>
+                            <p>Hi, I'm Loganathan from Vellore, currently pursuing my BCA at DSU College, Bangalore. I
+                                am a passionate and well-rounded web and mobile app developer with strong coding skills
+                                and a creative mindset.</p>
+                            <p>I specialize in building modern, user-friendly digital solutions that blend functionality
+                                and style. My creative content has attracted over 10k followers on Instagram.</p>
+                            <p>I enjoy transforming ideas into smooth, interactive experiences and am inspired by
+                                technology, design, and innovation. With passion and purpose, I am ready to shape the
+                                digital future.</p>
+                        </div>
+                        <div class="profile-stats-card">
+                            <div class="stat-item-premium">
+                                <span class="stat-val">BCA</span>
+                                <span class="stat-label">DSU Bangalore</span>
+                            </div>
+                            <div class="stat-item-premium">
+                                <span class="stat-val">10K+</span>
+                                <span class="stat-label">IG Followers</span>
+                            </div>
+                            <div class="stat-item-premium">
+                                <span class="stat-val">Modern</span>
+                                <span class="stat-label">Tech Stack</span>
+                            </div>
+                            <div class="social-links-footer">
+                                <a href="https://www.instagram.com/kutty_loga_?igsh=YTQ4NTIxenk4c3Vt" target="_blank"
+                                    class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+                                <a href="mailto:loganathan082008@gmail.com" class="social-icon-btn"><i
+                                        class="fas fa-envelope"></i></a>
+                                <a href="https://www.loganathan.site/" target="_blank" class="social-icon-btn"><i
+                                        class="fas fa-globe"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Panel -->
+            <div id="library-panel" class="hidden">
+                <div class="ai-assistant" style="margin-bottom: 2rem;">
+                    <div class="ai-avatar" style="width: 75px; height: 75px;"><img src="ai-avatar.png"
+                            alt="Library Assistant"></div>
+                    <div class="ai-content">
+                        <h2>Loganathan Library</h2>
+                        <p>If a preview doesn't load, use the "Open in New Tab" button for the full PDF.</p>
+                        <div class="lib-btns" style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                            <button id="lib-btn-1" class="btn-learn small active" onclick="switchPDF(1)">📚 Grammar
+                                Guide 1</button>
+                            <button id="lib-btn-2" class="btn-learn small" style="background: var(--secondary);"
+                                onclick="switchPDF(2)">📖 Grammar Guide 2</button>
+                            <button id="lib-btn-3" class="btn-learn small" style="background: var(--primary-bright);"
+                                onclick="switchPDF(3)">📜 Grammar
+                                Rules</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card pdf-viewer-card">
+                    <div class="word-header">
+                        <span class="type-tag" id="pdf-type-tag">Official PDF 1</span>
+                        <a href="https://www.emgywomenscollege.ac.in/templateEditor/kcfinder/upload/files/-Free-English-Grammar.pdf"
+                            id="pdf-download-link" target="_blank" class="btn-learn small"
+                            style="text-decoration: none; font-size: 0.8rem;">Open in New Tab</a>
+                    </div>
+                    <div class="pdf-container">
+                        <iframe id="pdf-frame"
+                            src="https://www.emgywomenscollege.ac.in/templateEditor/kcfinder/upload/files/-Free-English-Grammar.pdf#toolbar=0"
+                            width="100%" height="600px"
+                            style="border-radius: 12px; border: 1px solid var(--glass-border);"></iframe>
+                    </div>
+                    <div class="word-actions" style="margin-top: 1.5rem;">
+                        <p id="pdf-source" style="color: var(--text-dim); font-size: 0.9rem;">Source: Free English
+                            Grammar Guide (ESL)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quiz Overlay -->
+    <div id="quiz-overlay" class="modal-overlay hidden">
+        <div class="quiz-container">
+            <div class="quiz-progress">
+                <div class="fill" id="quiz-fill"></div>
+            </div>
+            <div id="quiz-q-area">
+                <h2 class="question-text" id="quiz-title">What is the meaning?</h2>
+                <div class="options-list" id="quiz-options">
+                    <!-- Options -->
+                </div>
+            </div>
+            <div id="quiz-result-area" class="hidden" style="text-align: center;">
+                <h1 style="font-size: 4rem; margin-bottom: 1rem;">🏆</h1>
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Excellent!</h2>
+                <p style="color: var(--text-dim); font-size: 1.2rem; margin-bottom: 2rem;">You've earned +50 XP and
+                    mastered 5 words.</p>
+                <button class="btn-learn" onclick="closeQuiz()">Continue Learning</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="join-modal" class="modal-overlay hidden">
+        <div class="quiz-container" style="max-width: 450px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 style="font-family: 'Outfit';">Join the Elite</h2>
+                <button class="btn-icon" onclick="toggleJoinModal(false)"><i class="fas fa-times"></i></button>
+            </div>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">Unlock priority AI explanations and track your
+                1-on-1 grammar sessions.</p>
+            <form id="reg-form" onsubmit="handleJoin(event)">
+                <div style="margin-bottom: 1.5rem;">
+                    <label
+                        style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-dim);">EMAIL</label>
+                    <input type="email" required
+                        style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                </div>
+                <button type="submit" class="btn-learn" style="width: 100%; padding: 1.2rem;">Get Started Free</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <p>© Copyright <strong>Kutty_Loga_</strong> All Rights Reserved</p>
+            <p>Designed by <a href="#" onclick="scrollToDeveloper()">LOGANATHAN</a></p>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Button -->
+    <div id="chat-trigger" class="chat-fab" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+        <span class="notification-dot"></span>
+    </div>
+
+    <!-- Live Chat Modal -->
+    <div id="live-chat" class="chat-window hidden">
+        <div class="chat-header">
+            <div class="chat-user-info">
+                <div class="ai-avatar" style="width: 65px; height: 65px; box-shadow: none;"><img src="ai-avatar.png"
+                        alt="AI Support"></div>
+                <div class="online-indicator"></div>
+                <div>
+                    <h4>Loganathan AI Support</h4>
+                    <p>Always active</p>
+                </div>
+            </div>
+            <button class="chat-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chat-msgs">
+            <div class="msg ai">
+                Hello LOGANATHAN! How can I help you with your learning today?
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="handleChatKey(event)">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Author Modal -->
+    <div id="author-modal" class="modal-overlay hidden">
+        <div class="author-card-premium">
+            <button class="close-btn" onclick="toggleAuthorModal(false)"><i class="fas fa-times"></i></button>
+            <div class="author-header">
+                <div class="author-image">
+                    <img src="author.jpeg" alt="Loganathan">
+                </div>
+                <div class="author-title">
+                    <h2>Loganathan</h2>
+                    <p>Web & Mobile App Developer</p>
+                    <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Vellore | Bangalore</div>
+                </div>
+            </div>
+            <div class="author-body">
+                <p>Hi, I'm Loganathan from Vellore, currently pursuing my BCA at DSU College, Bangalore. I am a
+                    passionate and well-rounded web and mobile app developer with strong coding skills and a creative
+                    mindset.</p>
+                <p>I specialize in building modern, user-friendly digital solutions that blend functionality and style.
+                    I am also skilled in photo and video editing, adding strong visual impact to my work. My creative
+                    content has attracted over 10k followers on Instagram.</p>
+                <p>I enjoy transforming ideas into smooth, interactive experiences and am inspired by technology,
+                    design, and innovation. I believe in continuous learning, pushing limits, and growing every day.
+                    With passion and purpose, I am ready to shape the digital future.</p>
+
+                <div class="author-skills">
+                    <span class="skill-tag">Web Dev</span>
+                    <span class="skill-tag">Mobile Apps</span>
+                    <span class="skill-tag">BCA Student</span>
+                    <span class="skill-tag">10k+ IG</span>
+                    <span class="skill-tag">Creative Mindset</span>
+                </div>
+            </div>
+            <div class="author-footer">
+                <a href="https://www.instagram.com/" target="_blank" class="social-btn"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="mailto:loganathan082008@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.loganathan.site/" target="_blank" class="social-btn"><i
+                        class="fas fa-globe"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
